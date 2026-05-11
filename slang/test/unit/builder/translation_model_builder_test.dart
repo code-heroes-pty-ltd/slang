@@ -229,6 +229,7 @@ void main() {
                 optional: false,
               )
             },
+            explicit: false,
           ),
           InterfaceConfig(
             name: 'MyInterface2',
@@ -242,6 +243,7 @@ void main() {
                 optional: false,
               )
             },
+            explicit: false,
           ),
         ]).toBuildModelConfig(),
         locale: _locale,
@@ -313,6 +315,7 @@ void main() {
                   optional: false,
                 ),
               },
+              explicit: false,
             ),
           ],
         ).toBuildModelConfig(),

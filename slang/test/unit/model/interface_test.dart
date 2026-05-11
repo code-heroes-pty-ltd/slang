@@ -8,6 +8,7 @@ Interface _i(Map<String, bool> attributes, [String name = '']) {
     attributes: {
       for (final a in attributes.entries) _attr(a.key, a.value),
     },
+    explicit: false,
   );
 }
 

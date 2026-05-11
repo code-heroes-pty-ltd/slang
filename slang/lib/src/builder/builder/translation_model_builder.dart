@@ -782,6 +782,8 @@ Interface? _determineInterfaceForContainer({
       generateMixin: existingInterface?.generateMixin ??
           InterfaceConfig.defaultGenerateMixin,
       attributes: {...attributes.common, ...attributes.optional},
+      explicit:
+          existingInterface?.explicit ?? InterfaceConfig.defaultExplicitMixin,
     );
   } else if (interfaceCollection.globalInterfaces.isNotEmpty) {
     // lets find the first interface that satisfy this hypothetical interface
@@ -789,10 +791,13 @@ Interface? _determineInterfaceForContainer({
     final attributes = _parseInterfaceContainerAttributes(children);
     final potentialInterface =
         interfaceCollection.globalInterfaces.values.firstWhereOrNull(
-      (interface) => Interface.satisfyRequiredSet(
-        requiredSet: interface.attributes,
-        testSet: attributes.common,
-      ),
+      (interface) {
+        return interface.explicit == false &&
+            Interface.satisfyRequiredSet(
+              requiredSet: interface.attributes,
+              testSet: attributes.common,
+            );
+      },
     );
     return potentialInterface;
   } else {
@@ -866,6 +871,8 @@ Interface? _determineInterface({
       generateMixin: existingInterface?.generateMixin ??
           InterfaceConfig.defaultGenerateMixin,
       attributes: _parseAttributes(node),
+      explicit:
+          existingInterface?.explicit ?? InterfaceConfig.defaultExplicitMixin,
     );
   } else if (interfaceCollection.globalInterfaces.isNotEmpty) {
     // lets find the first interface that satisfy this hypothetical interface
@@ -873,10 +880,13 @@ Interface? _determineInterface({
     final attributes = _parseAttributes(node);
     final potentialInterface =
         interfaceCollection.globalInterfaces.values.firstWhereOrNull(
-      (interface) => Interface.satisfyRequiredSet(
-        requiredSet: interface.attributes,
-        testSet: attributes,
-      ),
+      (interface) {
+        return interface.explicit == false &&
+            Interface.satisfyRequiredSet(
+              requiredSet: interface.attributes,
+              testSet: attributes,
+            );
+      },
     );
     return potentialInterface;
   } else {
@@ -1093,6 +1103,7 @@ extension on BuildModelConfig {
             name: entry.key,
             generateMixin: entry.value,
             attributes: {},
+            explicit: false,
           ),
       },
       pathInterfaceContainerMap: pathInterfaceContainerMap,

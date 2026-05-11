@@ -5,17 +5,20 @@ final _setEquality = SetEquality();
 /// The config from build.yaml
 class InterfaceConfig {
   static const bool defaultGenerateMixin = true;
+  static const bool defaultExplicitMixin = false;
 
   final String name;
   final bool generateMixin;
   final Set<InterfaceAttribute> attributes;
   final List<InterfacePath> paths;
+  final bool explicit;
 
   InterfaceConfig({
     required this.name,
     required this.generateMixin,
     required this.attributes,
     required this.paths,
+    required this.explicit,
   });
 }
 
@@ -37,6 +40,7 @@ class Interface {
   final String name;
   final bool generateMixin;
   final Set<InterfaceAttribute> attributes;
+  final bool explicit;
 
   /// True, if at least one attribute is a list
   final bool hasLists;
@@ -45,6 +49,7 @@ class Interface {
     required this.name,
     required this.generateMixin,
     required this.attributes,
+    required this.explicit,
   }) : hasLists = attributes.any((a) => a.returnType.startsWith('List<'));
 
   @override
@@ -59,7 +64,7 @@ class Interface {
 
   @override
   String toString() {
-    return '$name [${attributes.join(', ')}]';
+    return '$name [${attributes.join(', ')}] explicit: $explicit}';
   }
 
   /// Extend this interface with another interface.
@@ -100,6 +105,7 @@ class Interface {
       name: name,
       generateMixin: generateMixin,
       attributes: extendedAttributes.values.toSet(),
+      explicit: explicit,
     );
   }
 
@@ -215,6 +221,7 @@ extension InterfaceConfigExt on InterfaceConfig {
       name: name,
       generateMixin: generateMixin,
       attributes: attributes,
+      explicit: explicit,
     );
   }
 }

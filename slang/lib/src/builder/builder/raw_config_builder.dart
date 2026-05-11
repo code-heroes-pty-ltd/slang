@@ -165,6 +165,7 @@ extension on Map<String, dynamic> {
       final interfaceName = e.key.toCase(CaseStyle.pascal);
       final Set<InterfaceAttribute> attributes = {};
       bool? generateMixin;
+      bool? explicit;
       final List<InterfacePath> paths;
       if (e.value is String) {
         // PageData: welcome.pages
@@ -224,6 +225,9 @@ extension on Map<String, dynamic> {
 
         // parse generateMixin
         generateMixin = interfaceConfig['generate_mixin'] as bool?;
+
+        // parse explicit
+        explicit = interfaceConfig['explicit'] as bool?;
       }
 
       if (paths.isNotEmpty) {
@@ -238,6 +242,7 @@ extension on Map<String, dynamic> {
         generateMixin: generateMixin ?? InterfaceConfig.defaultGenerateMixin,
         attributes: attributes,
         paths: paths,
+        explicit: explicit ?? InterfaceConfig.defaultExplicitMixin,
       );
     }).toList();
   }
