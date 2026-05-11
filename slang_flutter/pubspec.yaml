@@ -1,6 +1,6 @@
 name: slang_flutter
 description: Flutter support for slang. This library provides helpful Flutter API.
-version: 4.14.0
+version: 4.14.0-ch
 repository: https://codeberg.org/Tienisto/slang
 
 environment:
@@ -14,7 +14,11 @@ dependencies:
     sdk: flutter
 
   # Use a tight version to ensure that all features are available
-  slang: '>=4.14.0 <4.15.0'
+  slang:
+    git:
+      url: https://github.com/code-heroes-pty-ltd/slang.git
+      path: slang
+      ref: v4.14.0-ch
 
 dev_dependencies:
   intl: any
